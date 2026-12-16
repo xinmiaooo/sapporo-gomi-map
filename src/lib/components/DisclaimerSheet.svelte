@@ -32,7 +32,6 @@
 	data-testid="disclaimer"
 >
 	<div class="px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">
-		<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-gray-300 sm:hidden" aria-hidden="true"></div>
 		<h2 id="disclaimer-title" class="text-xl font-bold">ご利用の前に</h2>
 
 		<ul class="mt-4 space-y-3 text-base leading-relaxed text-gray-800">
