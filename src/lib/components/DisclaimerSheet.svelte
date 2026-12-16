@@ -28,7 +28,7 @@
 	bind:this={dialog}
 	oncancel={onCancel}
 	aria-labelledby="disclaimer-title"
-	class="fixed inset-x-0 bottom-0 m-0 mt-auto max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-2xl bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/50 sm:inset-auto sm:m-auto sm:max-w-lg sm:rounded-2xl"
+	class="fixed inset-x-0 bottom-0 m-0 mt-auto max-h-[90dvh] w-full max-w-none overflow-y-auto rounded-t-2xl bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/50 sm:inset-0 sm:m-auto sm:max-w-lg sm:rounded-2xl"
 	data-testid="disclaimer"
 >
 	<div class="px-5 pt-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)]">

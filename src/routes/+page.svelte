@@ -70,8 +70,7 @@
 		urlError = null;
 		marker = { lng, lat };
 		result = locate(layers, lng, lat);
-		// Split blocks need the per-area conditions, which only the expanded sheet shows.
-		sheetState = result.kind === 'area' && result.block ? 'expanded' : 'collapsed';
+		sheetState = 'expanded';
 		moveMap((m) => m.flyTo(lng, lat));
 		syncUrl({ kind: 'point', lat, lng });
 	}
@@ -109,7 +108,7 @@
 		const selection = parseSelection(new URLSearchParams(location.search), knownAreaIds);
 		if (selection.kind === 'area') {
 			result = { kind: 'area', areaIds: [selection.areaId], block: null };
-			sheetState = 'collapsed';
+			sheetState = 'expanded';
 			moveMap((m) => m.fitArea(selection.areaId));
 		} else if (selection.kind === 'point') {
 			pick(selection.lng, selection.lat);
