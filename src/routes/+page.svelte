@@ -4,6 +4,9 @@
 	import { resolve } from '$app/paths';
 	import GomiMap from '#lib/components/GomiMap.svelte';
 	import DayTiles from '#lib/components/DayTiles.svelte';
+	import DaySummary from '#lib/components/DaySummary.svelte';
+	import ResultSheet from '#lib/components/ResultSheet.svelte';
+	import type { SheetState } from '#lib/client/sheet.js';
 	import DisclaimerSheet from '#lib/components/DisclaimerSheet.svelte';
 	import {
 		DISCLAIMER_STORAGE_KEY,
@@ -28,6 +31,7 @@
 	let result = $state<LocateResult | null>(null);
 	let urlError = $state<string | null>(null);
 	let disclaimer = $state<'required' | 'info' | null>(null);
+	let sheetState = $state<SheetState>('collapsed');
 
 	const candidates = $derived(result?.kind === 'area' ? result.areaIds : []);
 	const status = $derived.by(() => {
@@ -40,6 +44,10 @@
 	function moveMap(fn: (map: MapHandle) => void) {
 		if (mapRef) fn(mapRef);
 		else pendingMove = fn;
+	}
+
+	function setSheetState(state: SheetState) {
+		sheetState = state;
 	}
 
 	function setMap(handle: MapHandle) {
@@ -62,6 +70,8 @@
 		urlError = null;
 		marker = { lng, lat };
 		result = locate(layers, lng, lat);
+		// Split blocks need the per-area conditions, which only the expanded sheet shows.
+		sheetState = result.kind === 'area' && result.block ? 'expanded' : 'collapsed';
 		moveMap((m) => m.flyTo(lng, lat));
 		syncUrl({ kind: 'point', lat, lng });
 	}
@@ -99,6 +109,7 @@
 		const selection = parseSelection(new URLSearchParams(location.search), knownAreaIds);
 		if (selection.kind === 'area') {
 			result = { kind: 'area', areaIds: [selection.areaId], block: null };
+			sheetState = 'collapsed';
 			moveMap((m) => m.fitArea(selection.areaId));
 		} else if (selection.kind === 'point') {
 			pick(selection.lng, selection.lat);
@@ -118,6 +129,25 @@
 </svelte:head>
 
 <svelte:window onkeydown={onKeydown} />
+
+{#snippet message()}
+	{#if urlError}
+		<p class="pr-10 text-sm text-amber-900" role="alert">{urlError}</p>
+	{:else if result?.kind === 'outside'}
+		<p class="pr-10 text-sm text-gray-800">この地点は札幌市の収集地区の外です。</p>
+	{:else if result?.kind === 'unresolved'}
+		<p class="pr-10 text-sm text-gray-800">
+			{result.name}は収集地区を特定できません。<a
+				class="font-semibold text-indigo-700 underline"
+				href={OFFICIAL_URL}
+				target="_blank"
+				rel="noopener"
+			>
+				市の公式ページ
+			</a>で確認してください。
+		</p>
+	{/if}
+{/snippet}
 
 <div class="flex h-dvh flex-col">
 	<header
@@ -171,69 +201,53 @@
 		{/if}
 
 		{#if result !== null || urlError}
-			<div
-				class="absolute inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+2.5rem)] z-10 mx-auto max-h-[70dvh] max-w-md overflow-y-auto rounded-xl bg-white p-4 shadow-xl ring-1 ring-black/10"
-				data-testid="result"
-			>
-				<button
-					type="button"
-					class="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-					aria-label="閉じる"
-					onclick={close}
-				>
-					<svg
-						class="size-5"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						aria-hidden="true"
-					>
-						<path d="M6 6l12 12M18 6 6 18" />
-					</svg>
-				</button>
-
-				{#if urlError}
-					<p class="pr-10 text-sm text-amber-900" role="alert">{urlError}</p>
-				{:else if result?.kind === 'outside'}
-					<p class="pr-10 text-sm text-gray-800">この地点は札幌市の収集地区の外です。</p>
-				{:else if result?.kind === 'unresolved'}
-					<p class="pr-10 text-sm text-gray-800">
-						{result.name}は収集地区を特定できません。<a
-							class="font-semibold text-indigo-700 underline"
-							href={OFFICIAL_URL}
-							target="_blank"
-							rel="noopener"
-						>
-							市の公式ページ
-						</a>で確認してください。
-					</p>
-				{:else if result?.kind === 'area'}
-					<div class="space-y-4 pr-8">
-						{#if result.block}
-							<p class="text-sm text-gray-800" data-testid="split-warning">
-								<span class="font-semibold">
-									{result.block.name}
-								</span>は地区が分かれています。下の条件で、お住まいの地区を確かめてください（詳しくは<a
-									class="font-semibold text-indigo-700 underline"
-									href={OFFICIAL_URL}
-									target="_blank"
-									rel="noopener"
-								>
-									市の公式ページ
-								</a>）。
-							</p>
-							{#each result.block.conditions as c (c.areaId)}
-								<DayTiles area={getArea(c.areaId)} {today} condition={c.text} />
+			<ResultSheet {sheetState} onStateChange={setSheetState} onClose={close}>
+				{#snippet collapsed()}
+					{#if result?.kind === 'area'}
+						<div class="space-y-2">
+							{#if result.block}
+								<p class="text-sm font-semibold text-amber-900" data-testid="split-hint">
+									地区が分かれる丁目です。引き出して条件を確認してください
+								</p>
+							{/if}
+							{#each candidates as id (id)}
+								<DaySummary area={getArea(id)} {today} />
 							{/each}
-						{:else}
-							{#each result.areaIds as id (id)}
-								<DayTiles area={getArea(id)} {today} />
-							{/each}
-						{/if}
-					</div>
-				{/if}
-			</div>
+						</div>
+					{:else}
+						{@render message()}
+					{/if}
+				{/snippet}
+				{#snippet expanded()}
+					{#if result?.kind === 'area'}
+						<div class="space-y-4">
+							{#if result.block}
+								<p class="text-sm text-gray-800" data-testid="split-warning">
+									<span class="font-semibold">
+										{result.block.name}
+									</span>は地区が分かれています。下の条件で、お住まいの地区を確かめてください（詳しくは<a
+										class="font-semibold text-indigo-700 underline"
+										href={OFFICIAL_URL}
+										target="_blank"
+										rel="noopener"
+									>
+										市の公式ページ
+									</a>）。
+								</p>
+								{#each result.block.conditions as c (c.areaId)}
+									<DayTiles area={getArea(c.areaId)} {today} condition={c.text} />
+								{/each}
+							{:else}
+								{#each result.areaIds as id (id)}
+									<DayTiles area={getArea(id)} {today} />
+								{/each}
+							{/if}
+						</div>
+					{:else}
+						{@render message()}
+					{/if}
+				{/snippet}
+			</ResultSheet>
 		{/if}
 	</main>
 </div>
