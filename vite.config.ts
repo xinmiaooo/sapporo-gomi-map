@@ -12,6 +12,15 @@ import { sveltekit } from '@sveltejs/kit/vite';
  */
 const githubPages = process.env.DEPLOY_TARGET === 'github-pages';
 
+/** SvelteKit's `paths.base` must be empty or start with `/` and not end with `/`. */
+function basePath(value: string | undefined): '' | `/${string}` {
+	if (!value) return '';
+	if (!value.startsWith('/') || value.endsWith('/')) {
+		throw new Error(`BASE_PATH must start with "/" and not end with "/" (got "${value}")`);
+	}
+	return value as `/${string}`;
+}
+
 export default defineConfig({
 	ssr: { noExternal: ['maplibre-gl'] },
 	plugins: [
@@ -23,7 +32,7 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: githubPages ? staticAdapter({ fallback: '404.html' }) : cloudflareAdapter(),
-			paths: { base: process.env.BASE_PATH ?? '' }
+			paths: { base: basePath(process.env.BASE_PATH) }
 		})
 	],
 	test: {
