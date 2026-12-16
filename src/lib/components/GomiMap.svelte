@@ -165,8 +165,19 @@
 		}
 	});
 
-	function flyTo(lng: number, lat: number, zoom = 15) {
-		map?.flyTo({ center: [lng, lat], zoom });
+	/**
+	 * Moves the point into view above the result card, which covers the lower part of the map
+	 * on phones. Keeps the current zoom unless one is given.
+	 */
+	function flyTo(lng: number, lat: number, zoom?: number) {
+		if (!map) return;
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		map.easeTo({
+			center: [lng, lat],
+			zoom: zoom ?? map.getZoom(),
+			offset: [0, -map.getContainer().clientHeight * 0.25],
+			duration: reduceMotion ? 0 : 500
+		});
 	}
 
 	function fitArea(areaId: string) {

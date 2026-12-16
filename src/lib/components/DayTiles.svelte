@@ -76,10 +76,10 @@
 							<span class="tabular-nums">{shortDate(day.date)}</span>
 						</p>
 						{#if cat}
-							<p class="mt-2 flex items-center gap-1.5 text-lg leading-tight font-bold">
-								<CategoryIcon code={cat.code} class="size-6 shrink-0" />
-								{cat.shortName}
-							</p>
+							<div class="mt-2">
+								<CategoryIcon code={cat.code} class="size-6" />
+								<p class="mt-1 text-lg leading-tight font-bold text-balance">{cat.shortName}</p>
+							</div>
 						{:else}
 							<p class="mt-2 text-lg font-bold">収集なし</p>
 						{/if}
