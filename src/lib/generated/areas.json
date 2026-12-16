@@ -1,0 +1,416 @@
+[
+	{
+		"id": "chuo-1",
+		"label": "中央区1",
+		"ward": {
+			"name": "中央区",
+			"slug": "chuo"
+		},
+		"number": 1
+	},
+	{
+		"id": "chuo-2",
+		"label": "中央区2",
+		"ward": {
+			"name": "中央区",
+			"slug": "chuo"
+		},
+		"number": 2
+	},
+	{
+		"id": "chuo-3",
+		"label": "中央区3",
+		"ward": {
+			"name": "中央区",
+			"slug": "chuo"
+		},
+		"number": 3
+	},
+	{
+		"id": "chuo-4",
+		"label": "中央区4",
+		"ward": {
+			"name": "中央区",
+			"slug": "chuo"
+		},
+		"number": 4
+	},
+	{
+		"id": "chuo-5",
+		"label": "中央区5",
+		"ward": {
+			"name": "中央区",
+			"slug": "chuo"
+		},
+		"number": 5
+	},
+	{
+		"id": "chuo-6",
+		"label": "中央区6",
+		"ward": {
+			"name": "中央区",
+			"slug": "chuo"
+		},
+		"number": 6
+	},
+	{
+		"id": "toyohira-1",
+		"label": "豊平区1",
+		"ward": {
+			"name": "豊平区",
+			"slug": "toyohira"
+		},
+		"number": 1
+	},
+	{
+		"id": "toyohira-2",
+		"label": "豊平区2",
+		"ward": {
+			"name": "豊平区",
+			"slug": "toyohira"
+		},
+		"number": 2
+	},
+	{
+		"id": "toyohira-3",
+		"label": "豊平区3",
+		"ward": {
+			"name": "豊平区",
+			"slug": "toyohira"
+		},
+		"number": 3
+	},
+	{
+		"id": "toyohira-4",
+		"label": "豊平区4",
+		"ward": {
+			"name": "豊平区",
+			"slug": "toyohira"
+		},
+		"number": 4
+	},
+	{
+		"id": "kiyota-1",
+		"label": "清田区1",
+		"ward": {
+			"name": "清田区",
+			"slug": "kiyota"
+		},
+		"number": 1
+	},
+	{
+		"id": "kiyota-2",
+		"label": "清田区2",
+		"ward": {
+			"name": "清田区",
+			"slug": "kiyota"
+		},
+		"number": 2
+	},
+	{
+		"id": "kita-1",
+		"label": "北区1",
+		"ward": {
+			"name": "北区",
+			"slug": "kita"
+		},
+		"number": 1
+	},
+	{
+		"id": "kita-2",
+		"label": "北区2",
+		"ward": {
+			"name": "北区",
+			"slug": "kita"
+		},
+		"number": 2
+	},
+	{
+		"id": "kita-3",
+		"label": "北区3",
+		"ward": {
+			"name": "北区",
+			"slug": "kita"
+		},
+		"number": 3
+	},
+	{
+		"id": "kita-4",
+		"label": "北区4",
+		"ward": {
+			"name": "北区",
+			"slug": "kita"
+		},
+		"number": 4
+	},
+	{
+		"id": "kita-5",
+		"label": "北区5",
+		"ward": {
+			"name": "北区",
+			"slug": "kita"
+		},
+		"number": 5
+	},
+	{
+		"id": "kita-6",
+		"label": "北区6",
+		"ward": {
+			"name": "北区",
+			"slug": "kita"
+		},
+		"number": 6
+	},
+	{
+		"id": "higashi-1",
+		"label": "東区1",
+		"ward": {
+			"name": "東区",
+			"slug": "higashi"
+		},
+		"number": 1
+	},
+	{
+		"id": "higashi-2",
+		"label": "東区2",
+		"ward": {
+			"name": "東区",
+			"slug": "higashi"
+		},
+		"number": 2
+	},
+	{
+		"id": "higashi-3",
+		"label": "東区3",
+		"ward": {
+			"name": "東区",
+			"slug": "higashi"
+		},
+		"number": 3
+	},
+	{
+		"id": "higashi-4",
+		"label": "東区4",
+		"ward": {
+			"name": "東区",
+			"slug": "higashi"
+		},
+		"number": 4
+	},
+	{
+		"id": "higashi-5",
+		"label": "東区5",
+		"ward": {
+			"name": "東区",
+			"slug": "higashi"
+		},
+		"number": 5
+	},
+	{
+		"id": "higashi-6",
+		"label": "東区6",
+		"ward": {
+			"name": "東区",
+			"slug": "higashi"
+		},
+		"number": 6
+	},
+	{
+		"id": "shiroishi-1",
+		"label": "白石区1",
+		"ward": {
+			"name": "白石区",
+			"slug": "shiroishi"
+		},
+		"number": 1
+	},
+	{
+		"id": "shiroishi-2",
+		"label": "白石区2",
+		"ward": {
+			"name": "白石区",
+			"slug": "shiroishi"
+		},
+		"number": 2
+	},
+	{
+		"id": "shiroishi-3",
+		"label": "白石区3",
+		"ward": {
+			"name": "白石区",
+			"slug": "shiroishi"
+		},
+		"number": 3
+	},
+	{
+		"id": "shiroishi-4",
+		"label": "白石区4",
+		"ward": {
+			"name": "白石区",
+			"slug": "shiroishi"
+		},
+		"number": 4
+	},
+	{
+		"id": "atsubetsu-1",
+		"label": "厚別区1",
+		"ward": {
+			"name": "厚別区",
+			"slug": "atsubetsu"
+		},
+		"number": 1
+	},
+	{
+		"id": "atsubetsu-2",
+		"label": "厚別区2",
+		"ward": {
+			"name": "厚別区",
+			"slug": "atsubetsu"
+		},
+		"number": 2
+	},
+	{
+		"id": "atsubetsu-3",
+		"label": "厚別区3",
+		"ward": {
+			"name": "厚別区",
+			"slug": "atsubetsu"
+		},
+		"number": 3
+	},
+	{
+		"id": "atsubetsu-4",
+		"label": "厚別区4",
+		"ward": {
+			"name": "厚別区",
+			"slug": "atsubetsu"
+		},
+		"number": 4
+	},
+	{
+		"id": "minami-1",
+		"label": "南区1",
+		"ward": {
+			"name": "南区",
+			"slug": "minami"
+		},
+		"number": 1
+	},
+	{
+		"id": "minami-2",
+		"label": "南区2",
+		"ward": {
+			"name": "南区",
+			"slug": "minami"
+		},
+		"number": 2
+	},
+	{
+		"id": "minami-3",
+		"label": "南区3",
+		"ward": {
+			"name": "南区",
+			"slug": "minami"
+		},
+		"number": 3
+	},
+	{
+		"id": "minami-4",
+		"label": "南区4",
+		"ward": {
+			"name": "南区",
+			"slug": "minami"
+		},
+		"number": 4
+	},
+	{
+		"id": "minami-5",
+		"label": "南区5",
+		"ward": {
+			"name": "南区",
+			"slug": "minami"
+		},
+		"number": 5
+	},
+	{
+		"id": "minami-6",
+		"label": "南区6",
+		"ward": {
+			"name": "南区",
+			"slug": "minami"
+		},
+		"number": 6
+	},
+	{
+		"id": "minami-7",
+		"label": "南区7",
+		"ward": {
+			"name": "南区",
+			"slug": "minami"
+		},
+		"number": 7
+	},
+	{
+		"id": "nishi-1",
+		"label": "西区1",
+		"ward": {
+			"name": "西区",
+			"slug": "nishi"
+		},
+		"number": 1
+	},
+	{
+		"id": "nishi-2",
+		"label": "西区2",
+		"ward": {
+			"name": "西区",
+			"slug": "nishi"
+		},
+		"number": 2
+	},
+	{
+		"id": "nishi-3",
+		"label": "西区3",
+		"ward": {
+			"name": "西区",
+			"slug": "nishi"
+		},
+		"number": 3
+	},
+	{
+		"id": "nishi-4",
+		"label": "西区4",
+		"ward": {
+			"name": "西区",
+			"slug": "nishi"
+		},
+		"number": 4
+	},
+	{
+		"id": "teine-1",
+		"label": "手稲区1",
+		"ward": {
+			"name": "手稲区",
+			"slug": "teine"
+		},
+		"number": 1
+	},
+	{
+		"id": "teine-2",
+		"label": "手稲区2",
+		"ward": {
+			"name": "手稲区",
+			"slug": "teine"
+		},
+		"number": 2
+	},
+	{
+		"id": "teine-3",
+		"label": "手稲区3",
+		"ward": {
+			"name": "手稲区",
+			"slug": "teine"
+		},
+		"number": 3
+	}
+]

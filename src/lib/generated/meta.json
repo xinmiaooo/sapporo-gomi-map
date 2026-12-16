@@ -1,0 +1,11 @@
+{
+	"source": "https://ckan.pf-sapporo.jp/dataset/garbage_collection_calendar",
+	"license": "クリエイティブ・コモンズ 表示 4.0 国際",
+	"attribution": "札幌市家庭ごみ収集日カレンダー（札幌市）",
+	"periodStart": "2026-10-01",
+	"periodEnd": "2027-09-30",
+	"fetchedAt": "2026-12-16T09:26:51.029Z",
+	"notes": [
+		"コード0: 市の対応表に記載のないコード。冬期（12〜4月）の枝・葉・草の収集休止と推定し、収集なしとして扱う"
+	]
+}

@@ -1,0 +1,67 @@
+{
+	"name": "sapporo-gomi-map",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
+	"scripts": {
+		"dev": "vite dev",
+		"build": "vite build",
+		"preview": "vite preview",
+		"prepare": "svelte-kit sync || echo ''",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"test:unit": "vitest",
+		"test": "vitest run",
+		"data:calendar": "bun scripts/build-data.ts",
+		"data:boundaries": "bun scripts/fetch-boundaries.ts",
+		"data:areas": "bun scripts/build-areas.ts",
+		"data:check": "bun scripts/build-areas.ts --check",
+		"data": "bun run data:calendar && bun run data:boundaries && bun run data:areas"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"@sveltejs/adapter-cloudflare": "^10.0.0",
+		"@sveltejs/adapter-static": "^4.0.1",
+		"@sveltejs/kit": "^3.2.0",
+		"@sveltejs/vite-plugin-svelte": "^7.3.1",
+		"@tailwindcss/vite": "^4.3.5",
+		"@turf/clean-coords": "^7.5.1",
+		"@turf/helpers": "^7.5.1",
+		"@turf/simplify": "^7.5.1",
+		"@turf/truncate": "^7.5.1",
+		"@turf/union": "^7.5.1",
+		"@types/geojson": "^7946.0.16",
+		"@types/node": "^24",
+		"@types/shapefile": "^0.6.4",
+		"eslint": "^10.15.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-svelte": "^3.24.1",
+		"globals": "^17.14.0",
+		"prettier": "^3.10.1",
+		"prettier-plugin-svelte": "^4.1.1",
+		"prettier-plugin-tailwindcss": "^0.8.1",
+		"shapefile": "^0.6.6",
+		"svelte": "^5.57.3",
+		"svelte-check": "^4.7.8",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.72.2",
+		"vite": "^8.3.8",
+		"vitest": "^5.1.0"
+	},
+	"dependencies": {
+		"@modelcontextprotocol/server": "^2.5.0",
+		"@turf/boolean-point-in-polygon": "^7.5.1",
+		"maplibre-gl": "^6.21.0",
+		"zod": "^4.6.7"
+	},
+	"engines": {
+		"node": ">=24.22.1"
+	}
+}

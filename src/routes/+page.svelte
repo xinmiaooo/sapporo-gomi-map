@@ -1,0 +1,175 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import GomiMap from '#lib/components/GomiMap.svelte';
+	import DayTiles from '#lib/components/DayTiles.svelte';
+	import type { MapHandle } from '#lib/client/map-handle.js';
+	import { parseSelection, selectionToSearch, type Selection } from '#lib/client/url-state.js';
+	import { isoDateInTokyo } from '#lib/domain/date.js';
+	import { locate, type LocateResult } from '#lib/domain/locate.js';
+	import { areas, getArea, layers } from '#lib/dataset.js';
+
+	const OFFICIAL_URL = 'https://www.city.sapporo.jp/s066/18477.html';
+	const today = isoDateInTokyo(new Date());
+	const knownAreaIds = new Set(areas.map((a) => a.id));
+
+	let mapRef: MapHandle | undefined;
+	/** Map move requested before the map finished loading (restored from the URL). */
+	let pendingMove: ((map: MapHandle) => void) | null = null;
+
+	let marker = $state<{ lng: number; lat: number } | null>(null);
+	let result = $state<LocateResult | null>(null);
+	let urlError = $state<string | null>(null);
+
+	const candidates = $derived(result?.kind === 'area' ? result.areaIds : []);
+	const status = $derived.by(() => {
+		if (result === null) return '';
+		if (result.kind === 'outside') return '選んだ地点は札幌市の収集地区の外です';
+		if (result.kind === 'unresolved') return `${result.name}は地区を特定できません`;
+		return `${result.areaIds.map((id) => getArea(id).label).join('、')}の収集日を表示しました`;
+	});
+
+	function moveMap(fn: (map: MapHandle) => void) {
+		if (mapRef) fn(mapRef);
+		else pendingMove = fn;
+	}
+
+	function setMap(handle: MapHandle) {
+		mapRef = handle;
+		pendingMove?.(handle);
+		pendingMove = null;
+	}
+
+	function syncUrl(selection: Selection) {
+		// The path comes from resolve('/'); only the query string is appended.
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		void goto(`${resolve('/')}${selectionToSearch(selection)}`, {
+			shallow: true,
+			replace: true,
+			state: {}
+		});
+	}
+
+	function pick(lng: number, lat: number) {
+		urlError = null;
+		marker = { lng, lat };
+		result = locate(layers, lng, lat);
+		syncUrl({ kind: 'point', lat, lng });
+	}
+
+	function close() {
+		result = null;
+		marker = null;
+		urlError = null;
+		syncUrl({ kind: 'none' });
+	}
+
+	function onKeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape' && (result !== null || urlError !== null)) close();
+	}
+
+	onMount(() => {
+		const selection = parseSelection(new URLSearchParams(location.search), knownAreaIds);
+		if (selection.kind === 'area') {
+			result = { kind: 'area', areaIds: [selection.areaId], block: null };
+			moveMap((m) => m.fitArea(selection.areaId));
+		} else if (selection.kind === 'point') {
+			pick(selection.lng, selection.lat);
+			moveMap((m) => m.flyTo(selection.lng, selection.lat, 15));
+		} else if (selection.kind === 'invalid') {
+			urlError = `URLの指定を読み取れませんでした: ${selection.reason}`;
+		}
+	});
+</script>
+
+<svelte:head>
+	<title>札幌市ごみ収集日マップ</title>
+	<meta
+		name="description"
+		content="地図をクリックすると、札幌市の家庭ごみの今日と明日の収集が分かります。"
+	/>
+</svelte:head>
+
+<svelte:window onkeydown={onKeydown} />
+
+<main class="relative h-dvh w-full" aria-label="札幌市ごみ収集日マップ">
+	<h1 class="sr-only">札幌市ごみ収集日マップ</h1>
+	<GomiMap selectedAreaIds={candidates} {marker} onPick={pick} onReady={setMap} />
+
+	<p class="sr-only" aria-live="polite">{status}</p>
+
+	{#if result === null && !urlError}
+		<p
+			class="pointer-events-none absolute top-3 left-1/2 w-max max-w-[calc(100%-6rem)] -translate-x-1/2 rounded-full bg-white/95 px-4 py-2 text-center text-sm font-medium text-gray-800 shadow-md ring-1 ring-black/10"
+		>
+			地図をクリックすると、その場所のごみの日が分かります
+		</p>
+	{/if}
+
+	{#if result !== null || urlError}
+		<div
+			class="absolute inset-x-3 bottom-10 z-10 mx-auto max-h-[70dvh] max-w-md overflow-y-auto rounded-xl bg-white p-4 shadow-xl ring-1 ring-black/10"
+			data-testid="result"
+		>
+			<button
+				type="button"
+				class="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+				aria-label="閉じる"
+				onclick={close}
+			>
+				<svg
+					class="size-5"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					aria-hidden="true"
+				>
+					<path d="M6 6l12 12M18 6 6 18" />
+				</svg>
+			</button>
+
+			{#if urlError}
+				<p class="pr-10 text-sm text-amber-900" role="alert">{urlError}</p>
+			{:else if result?.kind === 'outside'}
+				<p class="pr-10 text-sm text-gray-800">この地点は札幌市の収集地区の外です。</p>
+			{:else if result?.kind === 'unresolved'}
+				<p class="pr-10 text-sm text-gray-800">
+					{result.name}は収集地区を特定できません。<a
+						class="font-semibold text-indigo-700 underline"
+						href={OFFICIAL_URL}
+						target="_blank"
+						rel="noopener"
+					>
+						市の公式ページ
+					</a>で確認してください。
+				</p>
+			{:else if result?.kind === 'area'}
+				<div class="space-y-4 pr-8">
+					{#if result.block}
+						<p class="text-sm text-gray-800" data-testid="split-warning">
+							<span class="font-semibold">
+								{result.block.name}
+							</span>は地区が分かれています。下の条件で、お住まいの地区を確かめてください（詳しくは<a
+								class="font-semibold text-indigo-700 underline"
+								href={OFFICIAL_URL}
+								target="_blank"
+								rel="noopener"
+							>
+								市の公式ページ
+							</a>）。
+						</p>
+						{#each result.block.conditions as c (c.areaId)}
+							<DayTiles area={getArea(c.areaId)} {today} condition={c.text} />
+						{/each}
+					{:else}
+						{#each result.areaIds as id (id)}
+							<DayTiles area={getArea(id)} {today} />
+						{/each}
+					{/if}
+				</div>
+			{/if}
+		</div>
+	{/if}
+</main>
