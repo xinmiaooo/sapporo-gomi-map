@@ -1,18 +1,14 @@
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
 import process from 'node:process';
-import cloudflareAdapter from '@sveltejs/adapter-cloudflare';
 import staticAdapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 
 /**
- * DEPLOY_TARGET=github-pages builds a fully static site (no /mcp endpoint) under BASE_PATH,
+ * The site is built fully static under BASE_PATH,
  * e.g. BASE_PATH=/sapporo-gomi-map for https://<user>.github.io/sapporo-gomi-map/.
- * Otherwise the Cloudflare Workers build (with /mcp) is produced.
+ * SvelteKit's `paths.base` must be empty or start with `/` and not end with `/`.
  */
-const githubPages = process.env.DEPLOY_TARGET === 'github-pages';
-
-/** SvelteKit's `paths.base` must be empty or start with `/` and not end with `/`. */
 function basePath(value: string | undefined): '' | `/${string}` {
 	if (!value) return '';
 	if (!value.startsWith('/') || value.endsWith('/')) {
@@ -31,7 +27,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: githubPages ? staticAdapter({ fallback: '404.html' }) : cloudflareAdapter(),
+			adapter: staticAdapter({ fallback: '404.html' }),
 			paths: { base: basePath(process.env.BASE_PATH) }
 		})
 	],

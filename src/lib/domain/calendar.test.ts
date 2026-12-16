@@ -3,7 +3,7 @@ import { parseCsv } from './csv';
 import { parseCalendarCsv } from './calendar';
 import { parseAreaLabel } from './areas';
 import { parseCategoryTable, resolveCode } from './categories';
-import { buildSchedule, collectionOn, collectionsBetween, upcomingCollections } from './schedule';
+import { buildSchedule, collectionOn } from './schedule';
 import { isoDateInTokyo } from './date';
 
 const BOM = '﻿';
@@ -148,29 +148,16 @@ describe('buildSchedule', () => {
 	});
 });
 
-describe('schedule queries', () => {
+describe('collectionOn', () => {
 	const entries = [
 		{ date: '2026-10-01', categoryCode: '1' },
 		{ date: '2026-10-05', categoryCode: '8' },
 		{ date: '2026-10-08', categoryCode: '9' }
 	];
 
-	it('returns the next n collections from today inclusive', () => {
-		expect(upcomingCollections(entries, '2026-10-05', 2)).toEqual(entries.slice(1, 3));
-		expect(upcomingCollections(entries, '2026-10-09', 3)).toEqual([]);
-	});
-
-	it('returns collections within an inclusive date range', () => {
-		expect(collectionsBetween(entries, '2026-10-01', '2026-10-05')).toEqual(entries.slice(0, 2));
-	});
-
 	it('returns the collection on a given date, or null', () => {
 		expect(collectionOn(entries, '2026-10-05')).toEqual(entries[1]);
 		expect(collectionOn(entries, '2026-10-06')).toBeNull();
-	});
-
-	it('rejects an inverted range', () => {
-		expect(() => collectionsBetween(entries, '2026-10-05', '2026-10-01')).toThrow(/range/i);
 	});
 });
 

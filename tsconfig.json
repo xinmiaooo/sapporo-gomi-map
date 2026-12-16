@@ -4,13 +4,5 @@
 		"strict": true,
 		"types": ["$app/types", "node"]
 	},
-	"include": [
-		"src",
-		"vite.config.ts",
-		"data",
-		"scripts",
-		"prettier.config.ts",
-		"eslint.config.ts",
-		".cloudflare/types"
-	]
+	"include": ["src", "vite.config.ts", "data", "scripts", "prettier.config.ts", "eslint.config.ts"]
 }

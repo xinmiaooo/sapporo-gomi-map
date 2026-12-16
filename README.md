@@ -2,20 +2,7 @@
 
 地図で場所をタップすると、札幌市の家庭ごみの「今日・明日」の収集が分かるWebGIS。
 
-公開中: https://xinmiaooo.github.io/sapporo-gomi-map/
-
-- 地図: MapLibre GL JS v6 ＋ OpenFreeMap Liberty スタイル（APIキー不要。地名ラベルは日本語表示に差し替え）
-- アプリ: SvelteKit 3 ＋ TailwindCSS ＋ TypeScript（strict）
-- 配信: GitHub Pages（静的サイト）
-
-## 機能
-
-- 地図をタップすると、その地点の地区と「今日・明日」の収集を、画面下のシートに表示する
-  - シートは取っ手のドラッグ・タップ・キーボードで、詳細と1行の要約を切り替えられる
-- 地区が分かれる丁目では、地区ごとの条件（「行啓通の北側のみ」など）を表示する
-- 市の定義から地区を特定できない場所は灰色で表示し、市の公式ページへ案内する
-- 初回に免責事項を表示する。タイトル欄の「i」ボタンから、いつでも見直せる
-- 選んだ地点はURL（`?at=緯度,経度`）に残るので、共有・再表示できる
+https://xinmiaooo.github.io/sapporo-gomi-map/
 
 ## 開発
 
@@ -27,8 +14,6 @@ bun run check    # svelte-check（型）
 bun run lint     # prettier + eslint
 ```
 
-パッケージマネージャはbunを使う（MIERUNE技術標準はpnpmだが、プロジェクトの決定でbunにした）。`bunfig.toml`で検疫期間7日（`minimumReleaseAge = 604800`）を設定している。
-
 ## 公開
 
 `main`へのプッシュで、GitHub Actions（`.github/workflows/pages.yml`）がlint・型チェック・テスト・依存の脆弱性監査を通したあと、静的サイトをGitHub Pagesに公開します。
@@ -36,7 +21,7 @@ bun run lint     # prettier + eslint
 手元でPagesと同じ静的ビルド（`build/`）を作る場合:
 
 ```bash
-DEPLOY_TARGET=github-pages BASE_PATH=/sapporo-gomi-map bun run build
+BASE_PATH=/sapporo-gomi-map bun run build
 ```
 
 ## データの作り方

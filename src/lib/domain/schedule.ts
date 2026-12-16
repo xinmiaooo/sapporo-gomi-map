@@ -27,25 +27,6 @@ export function buildSchedule(
 	return schedule;
 }
 
-/** The next `n` collections on or after `today`. Entries must be sorted by date. */
-export function upcomingCollections(
-	entries: readonly Collection[],
-	today: IsoDate,
-	n: number
-): Collection[] {
-	return entries.filter((e) => e.date >= today).slice(0, n);
-}
-
-/** Collections with `from <= date <= to`. */
-export function collectionsBetween(
-	entries: readonly Collection[],
-	from: IsoDate,
-	to: IsoDate
-): Collection[] {
-	if (from > to) throw new Error(`invalid range: ${from} is after ${to}`);
-	return entries.filter((e) => e.date >= from && e.date <= to);
-}
-
 /** The collection on `date`, or null when nothing is collected that day. */
 export function collectionOn(entries: readonly Collection[], date: IsoDate): Collection | null {
 	return entries.find((e) => e.date === date) ?? null;
