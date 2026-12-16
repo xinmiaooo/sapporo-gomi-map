@@ -58,6 +58,6 @@ bun run data:check      # ルールの検証だけ（区ごとにエラーを表
 
 ## 出典
 
-- 札幌市家庭ごみ収集日カレンダー（札幌市、DATA-SMART CITY SAPPORO）CC BY 4.0
-- 政府統計の総合窓口（e-Stat）国勢調査 小地域境界データ（2020年）を加工して作成
-- 背景地図: OpenFreeMap（© OpenMapTiles、© OpenStreetMap contributors）
+- [札幌市家庭ごみ収集日カレンダー](https://ckan.pf-sapporo.jp/dataset/garbage_collection_calendar)（札幌市、DATA-SMART CITY SAPPORO）[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja)
+- [政府統計の総合窓口（e-Stat）国勢調査 小地域境界データ（2020年）](https://www.e-stat.go.jp/gis/statmap-search?page=1&type=2&aggregateUnitForBoundary=A&toukeiCode=00200521&toukeiYear=2020&serveyId=A002005212020)を加工して作成
+- 背景地図: [OpenFreeMap](https://openfreemap.org)（[© OpenMapTiles](https://www.openmaptiles.org/)、[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)）
